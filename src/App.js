@@ -824,12 +824,19 @@ function CTA() {
 
         <div className="grid grid-cols-1 sm:grid-cols-2 gap-4 max-w-md mx-auto mb-10">
           {[
-            { icon: '↓', label: 'Download CV', sub: 'PDF · Updated 2025', color: 'bg-canvas/10 hover:bg-canvas/20 text-canvas' },
-            { icon: '→', label: 'View Portfolio', sub: 'Behance / Website', color: 'bg-sage/20 hover:bg-sage/30 text-canvas' },
-            { icon: '✉', label: 'hello@yourstudio.com', sub: 'Email me directly', color: 'bg-canvas/5 hover:bg-canvas/15 text-canvas' },
-            { icon: 'in', label: 'LinkedIn Profile', sub: '/in/yourname', color: 'bg-clay/20 hover:bg-clay/30 text-canvas' },
+            { icon: '↓', label: 'Download CV', sub: 'PDF · Updated 2025', color: 'bg-canvas/10 hover:bg-canvas/20 text-canvas', href: '/Delfina-Miguez-CV.pdf', download: true },
+            { icon: '→', label: 'View Portfolio', sub: 'delphi.myportfolio.com', color: 'bg-sage/20 hover:bg-sage/30 text-canvas', href: 'https://www.delphi.myportfolio.com', target: '_blank' },
+            { icon: '✉', label: 'delfimiguez@gmail.com', sub: 'Email me directly', color: 'bg-canvas/5 hover:bg-canvas/15 text-canvas', href: 'mailto:delfimiguez@gmail.com' },
+            { icon: 'in', label: 'LinkedIn Profile', sub: '/in/delfinamiguez', color: 'bg-clay/20 hover:bg-clay/30 text-canvas', href: 'https://www.linkedin.com/in/delfinamiguez/', target: '_blank' },
           ].map(link => (
-            <button key={link.label} className={`${link.color} border border-canvas/10 rounded-2xl p-4 text-left transition-all duration-300 flex items-center gap-3 group`}>
+            <a
+              key={link.label}
+              href={link.href}
+              download={link.download || undefined}
+              target={link.target || undefined}
+              rel={link.target === '_blank' ? 'noopener noreferrer' : undefined}
+              className={`${link.color} border border-canvas/10 rounded-2xl p-4 text-left transition-all duration-300 flex items-center gap-3 group no-underline`}
+            >
               <div className="w-8 h-8 rounded-lg bg-canvas/10 flex items-center justify-center text-sm flex-shrink-0 group-hover:scale-110 transition-transform">
                 {link.icon}
               </div>
@@ -837,11 +844,11 @@ function CTA() {
                 <p className="font-body font-medium text-sm">{link.label}</p>
                 <p className="tag text-canvas/40 mt-0.5">{link.sub}</p>
               </div>
-            </button>
+            </a>
           ))}
         </div>
 
-        <p className="tag text-canvas/25">Based in · Remote-friendly · Open to relocation</p>
+        <p className="tag text-canvas/25">Based in Spain · Remote-friendly · Open to relocation</p>
       </Reveal>
     </section>
   )
